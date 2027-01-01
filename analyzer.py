@@ -143,8 +143,14 @@ def main() -> None:
     report = generate_report(problematic_stations, args.threshold)
 
     if args.output is not None:
-        save_report(report, args.output)
-        print(f"Report saved to '{args.output}'.")
+        try:
+            save_report(report, args.output)
+
+        except OSError:
+            print(f"ERROR: Cannot save report to '{args.output}'.")
+
+        else:
+            print(f"Report saved to '{args.output}'.")
     else:
         print(report)
 
