@@ -107,9 +107,9 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("file_path", help="Path to the CSV file.")
     parser.add_argument("--threshold", type=float, default=85.0, help="Threshold for problematic stations to be included in terminal output.")
+    parser.add_argument("--output", type=str, help="Path to the output TXT file." )
 
     return parser.parse_args()
-
 
 
 def validate_threshold(threshold: float) -> None:
@@ -117,6 +117,9 @@ def validate_threshold(threshold: float) -> None:
         raise ValueError("Threshold must be between 0 and 100.")
 
 
+def save_report(report: str, file_path: str) -> None:
+        with open(file_path, mode="w", encoding="utf-8") as output:
+            output.write(report)
 
 
 def main() -> None:
@@ -137,7 +140,13 @@ def main() -> None:
         return
 
     problematic_stations = analyze_tests(loaded_data, args.threshold)
-    print(generate_report(problematic_stations, args.threshold))
+    report = generate_report(problematic_stations, args.threshold)
+
+    if args.output is not None:
+        save_report(report, args.output)
+        print(f"Report saved to '{args.output}'.")
+    else:
+        print(report)
 
 
 if __name__ == "__main__":
