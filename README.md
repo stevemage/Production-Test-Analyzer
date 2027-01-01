@@ -11,9 +11,10 @@ calculating station pass rates and identifying problematic test stations.
 - Configurable pass rate threshold
 - Automatic identification of problematic stations
 - Text-based report generation
+- Report export to UTF-8 encoded text files
 - Command-line interface (CLI)
 - Exception handling
-- 17 automated unit tests
+- 19 automated unit tests
 
 ## Technologies
 
@@ -73,6 +74,24 @@ Specify a custom threshold.
 python analyzer.py test_results.csv --threshold 50
 ```
 
+Specify an output report file.
+
+```powershell
+python analyzer.py test_results.csv --output report.txt
+```
+
+Specify a custom threshold and an output report file.
+
+```powershell
+python analyzer.py test_results.csv --threshold 50 --output report.txt
+```
+When the `--output` argument is specified, the report is saved
+to a UTF-8 encoded text file instead of being displayed in the console.
+
+**Warning:** If the output file already exists, its contents
+will be overwritten.
+
+
 Display command-line help.
 
 ```powershell
@@ -85,6 +104,7 @@ python analyzer.py --help
 |---|---|---|---|
 | file_path | Yes | - | Path to the input CSV file |
 | --threshold | No | 85.0 | Minimum acceptable pass rate |
+| --output | No | - | Path to the output text file |
 | --help | No | - | Display help information |
 
 The threshold must be between 0 and 100 inclusive.
@@ -131,6 +151,7 @@ The application handles the following conditions.
 - Invalid test result
 - Invalid threshold value
 - Invalid command-line arguments
+- Report export errors
 
 Example error messages:
 
@@ -140,11 +161,12 @@ ERROR: Missing required field.
 ERROR: Invalid station.
 ERROR: Invalid result.
 ERROR: Threshold must be between 0 and 100.
+ERROR: Cannot save report to '/protected/report.txt'.
 ```
 
 ## Automated Testing
 
-The project contains 17 automated unit tests implemented
+The project contains 19 automated unit tests implemented
 using the Python unittest framework.
 
 Test coverage includes:
@@ -155,6 +177,7 @@ Test coverage includes:
 - Threshold boundary values
 - Problematic station filtering
 - Report generation
+- Report file creation and overwriting
 - Input data validation
 - Expected exceptions
 
@@ -167,7 +190,7 @@ python -m unittest -v
 Expected result:
 
 ```text
-Ran 17 tests
+Ran 19 tests
 
 OK
 ```
