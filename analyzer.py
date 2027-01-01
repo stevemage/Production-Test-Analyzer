@@ -1,5 +1,6 @@
 import csv
 import argparse
+from pathlib import Path
 
 def get_station_statistics(tests: list[dict]) -> dict[str, dict[str, int]]:
     
@@ -122,12 +123,29 @@ def save_report(report: str, file_path: str) -> None:
             output.write(report)
 
 
+def validate_file_paths(
+    input_path: str,
+    output_path: str | None
+) -> None:
+
+    if output_path is None:
+        return
+
+    resolved_input_path = Path(input_path).resolve()
+    resolved_output_path = Path(output_path).resolve()
+
+    if resolved_input_path == resolved_output_path:
+        raise ValueError("Input and output files must be different.")
+
+
+
 def main() -> None:
 
     args = parse_arguments()
     
     try:
         validate_threshold(args.threshold)
+        validate_file_paths(args.file_path, args.output)
         loaded_data = load_tests_from_csv(args.file_path)
         validate_tests(loaded_data)
        
